@@ -42,7 +42,8 @@ class BacktestConfig:
     exec_lag: int = 1                 # trading days from signal close to execution close
     allow_same_close: bool = False    # must be True to permit exec_lag = 0
     cost_bps: float = 0.0             # flat cost per unit traded (Task 3 adds richer models)
-    cost_fn: object = None            # optional f(trades, date, context) -> cost as a fraction of NAV
+    cost_fn: object = None            # optional f(trades, date, context) -> cost as a fraction of NAV;
+                                      # context = {"prices", "weights_before", "nav" (NAV before costs)}
     cash_rate: float = 0.0            # annual return on cash
     max_stale_days: int = 5           # missing-price days tolerated before a forced exit
     initial_nav: float = 1.0
@@ -150,7 +151,7 @@ def run_backtest(prices, target_weights, config=None):
             trade = target - w
             traded = float(trade.abs().sum())
             if cfg.cost_fn is not None:
-                cost = float(cfg.cost_fn(trade, d, {"prices": prices, "weights_before": w.copy()}))
+                cost = float(cfg.cost_fn(trade, d, {"prices": prices, "weights_before": w.copy(), "nav": nav_before_cost}))
             else:
                 cost = cfg.cost_bps / 1e4 * traded
 
@@ -220,3 +221,232 @@ def equal_weight_targets(prices, signal_dates, min_history=252, max_missing=5):
         eligible = ok[ok].index
         rows[s] = pd.Series(1.0 / len(eligible), index=eligible)
     return pd.DataFrame(rows).T.fillna(0.0)
+
+
+# ---------------------------------------------------------------------------
+# Task 2: rebalancing schedules, signal-based targets, turnover
+# ---------------------------------------------------------------------------
+def rebalance_dates(calendar, freq="M", start=None, end=None):
+    """
+    Signal dates for a rebalancing schedule:
+      "M" = last trading day of every month
+      "Q" = last trading day of March, June, September and December
+    """
+    me = month_end_dates(calendar, start, end)
+    if freq == "M":
+        return me
+    if freq == "Q":
+        return me[me.month.isin([3, 6, 9, 12])]
+    raise ValueError("freq must be 'M' or 'Q'")
+
+
+def top_quintile_targets(scores, signal_dates, score_col="score", n_groups=5):
+    """
+    Equal weight across the top quintile of `score_col` at each signal date.
+    scores: one row per (date, ticker) with the score known at that date's close.
+    Stocks are sorted by score (ticker breaks exact ties) and cut into n_groups equal
+    groups by position, the same way the Week 2 quintiles were formed.
+    """
+    rows = {}
+    for s in signal_dates:
+        g = scores[(scores["date"] == s) & scores[score_col].notna()].sort_values([score_col, "ticker"])
+        if g.empty:
+            continue
+        q = pd.qcut(np.arange(len(g)), n_groups, labels=False)
+        top = g["ticker"].values[q == n_groups - 1]
+        rows[s] = pd.Series(1.0 / len(top), index=top)
+    return pd.DataFrame(rows).T.fillna(0.0)
+
+
+def turnover_table(result):
+    """
+    Per rebalance, from the engine's trades (weights as fractions of the portfolio):
+      buys     = sum of positive trades
+      sells    = sum of negative trades (as a positive number)
+      two_way  = buys + sells = sum |trade|      (everything bought plus everything sold)
+      one_way  = two_way / 2                     (the share of the portfolio replaced)
+    The first rebalance builds the portfolio from cash and is flagged `initial`.
+    """
+    t = result.trades
+    g = t.groupby("exec_date")["trade"]
+    out = pd.DataFrame({"buys": g.apply(lambda x: x[x > 0].sum()),
+                        "sells": g.apply(lambda x: -x[x < 0].sum())})
+    out["two_way"] = out["buys"] + out["sells"]
+    out["one_way"] = out["two_way"] / 2
+    out["initial"] = False
+    out.iloc[0, out.columns.get_loc("initial")] = True
+    return out
+
+
+def turnover_summary(result, rebalances_per_year):
+    """Average turnover per rebalance and per year, excluding the initial build."""
+    t = turnover_table(result)
+    t = t[~t["initial"]]
+    return {"rebalances": len(t),
+            "one-way per rebalance": t["one_way"].mean(), "two-way per rebalance": t["two_way"].mean(),
+            "one-way per year": t["one_way"].mean() * rebalances_per_year,
+            "two-way per year": t["two_way"].mean() * rebalances_per_year}
+
+
+def position_changes(result, tol=1e-12):
+    """
+    Every position change by rebalance date and ticker, classified:
+      enter     not held before, held after        exit      held before, not held after
+      increase  held before and after, weight up   decrease  held before and after, weight down
+    `drift` marks increase/decrease trades: they only undo price drift or reweighting,
+    not a change in which stocks are held.
+    """
+    t = result.trades.copy()
+    before, after = t["weight_before"].abs() > tol, t["target_weight"].abs() > tol
+    t["action"] = np.select([~before & after, before & ~after, t["trade"] > tol, t["trade"] < -tol],
+                            ["enter", "exit", "increase", "decrease"], default="no change")
+    t["drift"] = t["action"].isin(["increase", "decrease"])
+    return t
+
+
+# ---------------------------------------------------------------------------
+# Task 3: transaction cost models
+# ---------------------------------------------------------------------------
+def corwin_schultz_spread(high, low, close):
+    """
+    Corwin and Schultz (2012) bid-ask spread estimate from daily highs and lows, with
+    their adjustment for overnight price gaps; negative estimates are set to 0.
+    Inputs are wide tables (days x tickers). Returns the proportional spread
+    (0.004 = 40 bp) for each two-day window, dated on its first day.
+    Known bias: for very liquid stocks it also picks up intraday volatility, so it
+    overstates their true quoted spread; treat it as an upper bound for large caps.
+    """
+    prev = close.shift(1)
+    h, l = high.copy(), low.copy()
+    gap_up = l > prev                                   # whole day traded above yesterday's close
+    h[gap_up], l[gap_up] = high[gap_up] - (low[gap_up] - prev[gap_up]), prev[gap_up]
+    gap_dn = h < prev                                   # whole day traded below yesterday's close
+    l[gap_dn], h[gap_dn] = l[gap_dn] + (prev[gap_dn] - h[gap_dn]), prev[gap_dn]
+    h1, l1 = h.shift(-1), l.shift(-1)
+    beta = np.log(h / l) ** 2 + np.log(h1 / l1) ** 2
+    gamma = np.log(np.maximum(h, h1) / np.minimum(l, l1)) ** 2
+    k = 3 - 2 * np.sqrt(2)
+    alpha = (np.sqrt(2 * beta) - np.sqrt(beta)) / k - np.sqrt(gamma / k)
+    return (2 * (np.exp(alpha) - 1) / (1 + np.exp(alpha))).clip(lower=0)
+
+
+def liquidity_panel(ohlcv, window=21, illiquid_quantile=0.2):
+    """
+    Liquidity inputs for every day and ticker, from raw daily OHLCV (long table with
+    date, ticker, high, low, close, adj_close, volume). Each value uses only data up to
+    the PREVIOUS trading day, so it is known before trading:
+      half_spread  half of the Corwin-Schultz spread, averaged over `window` days
+      adv_usd      average daily dollar volume (close x volume) over `window` days
+      sigma        standard deviation of daily returns over `window` days
+      illiquid     True for the stocks in the lowest `illiquid_quantile` of adv_usd that day
+    """
+    wide = {c: ohlcv.pivot(index="date", columns="ticker", values=c) for c in ["high", "low", "close", "adj_close", "volume"]}
+    spread = corwin_schultz_spread(wide["high"], wide["low"], wide["close"])
+    half = (spread.rolling(window, min_periods=window // 2).mean() / 2).shift(1)
+    adv = (wide["close"] * wide["volume"]).rolling(window, min_periods=window // 2).mean().shift(1)
+    sigma = wide["adj_close"].pct_change(fill_method=None).rolling(window, min_periods=window // 2).std().shift(1)
+    cutoff = adv.quantile(illiquid_quantile, axis=1)
+    illiquid = adv.lt(cutoff, axis=0)
+    return {"half_spread": half, "adv_usd": adv, "sigma": sigma, "illiquid": illiquid}
+
+
+def make_cost_model(liq, components, fixed_bps=10.0, aum=100e6, impact_k=1.0, illiquid_bps=10.0):
+    """
+    Build a cost function for run_backtest from any combination of components:
+      "fixed"     fixed_bps per unit traded, every stock
+      "spread"    each stock's estimated half bid-ask spread (Corwin-Schultz)
+      "impact"    square-root market impact: impact_k x daily volatility x sqrt(trade $ / ADV $),
+                  the standard rule that cost grows with the square root of the share of daily
+                  volume traded; trade $ = |trade weight| x NAV x aum
+      "slippage"  extra illiquid_bps on stocks in the bottom 20% of dollar volume that day
+    Cost per stock = |trade| x (sum of the per-unit components); total = sum over stocks,
+    as a fraction of NAV. All inputs come from `liq` (known before the trade).
+    """
+    comps = set(components)
+    unknown = comps - {"fixed", "spread", "impact", "slippage"}
+    if unknown:
+        raise ValueError(f"unknown cost components {unknown}")
+
+    def cost_fn(trade, date, ctx):
+        tr = trade[trade != 0].abs()
+        if tr.empty:
+            return 0.0
+        names = tr.index
+        per_unit = pd.Series(0.0, index=names)
+        if "fixed" in comps:
+            per_unit += fixed_bps / 1e4
+        if "spread" in comps:
+            per_unit += liq["half_spread"].loc[date, names].fillna(liq["half_spread"].loc[date].median())
+        if "impact" in comps:
+            dollars = tr * ctx["nav"] * aum
+            adv = liq["adv_usd"].loc[date, names]
+            per_unit += impact_k * liq["sigma"].loc[date, names] * np.sqrt(dollars / adv)
+        if "slippage" in comps:
+            per_unit += liq["illiquid"].loc[date, names].astype(float) * illiquid_bps / 1e4
+        return float((tr * per_unit.fillna(0.0)).sum())
+
+    cost_fn.components = sorted(comps)
+    return cost_fn
+
+
+def gross_net_summary(result, rebalances_per_year=None):
+    """
+    Gross vs net for one run, from its daily record: CAGR and Sharpe before and after
+    costs, the yearly cost drag (bp), and the average cost per unit traded (bp).
+    """
+    d = result.daily
+    years = len(d) / 252
+    g_nav = (1 + d["gross_return"]).cumprod()
+    out = {
+        "gross CAGR %": (g_nav.iloc[-1] ** (1 / years) - 1) * 100,
+        "net CAGR %": (d["nav"].iloc[-1] ** (1 / years) - 1) * 100,
+        "gross Sharpe": d["gross_return"].mean() / d["gross_return"].std() * np.sqrt(252),
+        "net Sharpe": d["net_return"].mean() / d["net_return"].std() * np.sqrt(252),
+        "cost drag (bp/yr)": d["cost"].sum() / years * 1e4,
+    }
+    traded = result.rebalances["traded (sum |trade|)"].iloc[1:].sum()
+    out["avg cost per unit traded (bp)"] = result.rebalances["cost (fraction of NAV)"].iloc[1:].sum() / traded * 1e4 if traded else np.nan
+    out["CAGR lost to costs (pp)"] = out["gross CAGR %"] - out["net CAGR %"]
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Task 4: liquidity filters and capacity
+# ---------------------------------------------------------------------------
+def liquidity_filter(scores, adv_usd, min_adv):
+    """
+    Drop stocks that are hard to trade from a score table (date, ticker, score):
+    a stock is kept at a signal date only if its average daily dollar volume, measured
+    up to the day before, is at least min_adv. Returns (kept scores, dropped rows).
+    """
+    a = adv_usd.stack().rename("adv_usd").reset_index().rename(columns={"level_1": "ticker"})
+    a.columns = ["date", "ticker", "adv_usd"]
+    s = scores.merge(a, on=["date", "ticker"], how="left")
+    ok = s["adv_usd"] >= min_adv
+    return s[ok].drop(columns="adv_usd"), s[~ok]
+
+
+def participation_capacity(result, adv_usd, participation=0.10, days=1):
+    """
+    Largest portfolio size (in $) at which every trade of a rebalance stays within
+    `participation` x average daily dollar volume, spread over `days` trading days:
+        capacity at a rebalance = min over traded stocks of participation x ADV x days / |trade weight|
+    Also the size at which every HOLDING could be sold within the same limit:
+        exit capacity = min over held stocks of participation x ADV x days / weight
+    The initial build is left out (it can be phased in). Returns one row per rebalance,
+    with the stock that binds.
+    """
+    rows = []
+    t = result.trades[result.trades["exec_date"] > result.trades["exec_date"].min()]
+    for d, g in t.groupby("exec_date"):
+        g = g[g["trade"].abs() > 1e-9]
+        if g.empty:
+            continue
+        adv = adv_usd.loc[d, g["ticker"]].values
+        cap = participation * adv * days / g["trade"].abs().values
+        h = g[g["target_weight"] > 0]
+        hadv = adv_usd.loc[d, h["ticker"]].values
+        exit_cap = participation * hadv * days / h["target_weight"].values
+        rows.append({"exec_date": d, "trade capacity $": cap.min(), "binding trade": g["ticker"].values[cap.argmin()],
+                     "exit capacity $": exit_cap.min(), "binding holding": h["ticker"].values[exit_cap.argmin()]})
+    return pd.DataFrame(rows).set_index("exec_date")

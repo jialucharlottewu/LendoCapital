@@ -1,0 +1,278 @@
+strategy,schedule,ticker,entries,exits,rebalances_held,traded
+Combined,monthly,ABT,1,1,8,0.2833345232576293
+Combined,monthly,AMD,3,2,28,0.7839371443917387
+Combined,monthly,AVGO,3,3,3,0.7039947217155651
+Combined,monthly,CAT,2,3,9,0.6002377090410154
+Combined,monthly,COST,1,1,4,0.2940888243994618
+Combined,monthly,CRM,5,5,19,1.2089824673595457
+Combined,monthly,CSCO,5,4,22,1.14781104404195
+Combined,monthly,CVX,5,4,38,1.3165733549694836
+Combined,monthly,GE,2,3,41,0.8542699166942155
+Combined,monthly,GOOGL,4,5,22,1.1343502010177633
+Combined,monthly,HON,1,1,2,0.2307247366175014
+Combined,monthly,INTC,2,1,20,0.5706156174015409
+Combined,monthly,JNJ,3,3,16,0.7936882417145252
+Combined,monthly,KO,1,1,3,0.22237400908768556
+Combined,monthly,META,2,2,26,0.5731599494690286
+Combined,monthly,MRK,2,1,14,0.4000739325747004
+Combined,monthly,MU,4,4,35,1.3097596589484377
+Combined,monthly,NFLX,4,4,9,0.9358193062104052
+Combined,monthly,PFE,4,3,21,0.9601083591318623
+Combined,monthly,PG,1,1,1,0.2572098168741498
+Combined,monthly,PLTR,6,6,18,1.6035201660088068
+Combined,monthly,QCOM,1,1,4,0.243147228343768
+Combined,monthly,RKLB,2,2,12,0.6827782877846562
+Combined,monthly,SMCI,5,5,39,1.743105734455605
+Combined,monthly,STX,1,2,6,0.4044431638916123
+Combined,monthly,TMO,2,2,8,0.507627960153695
+Combined,monthly,UNH,2,2,19,0.5763677515453323
+Combined,monthly,WDC,2,3,33,0.8520800078260475
+Combined,monthly,WMT,4,4,18,0.9428370839787219
+Combined,monthly,XOM,5,5,40,1.4497550787026299
+Combined,quarterly,ABT,1,1,3,0.22187395606105603
+Combined,quarterly,AMD,2,1,9,0.44272490808602233
+Combined,quarterly,AVGO,1,1,1,0.21586649634954524
+Combined,quarterly,CAT,1,2,2,0.34451069483778674
+Combined,quarterly,COST,1,1,1,0.24037591304390762
+Combined,quarterly,CRM,2,2,5,0.4514556058289456
+Combined,quarterly,CSCO,3,2,6,0.596123834979851
+Combined,quarterly,CVX,4,3,13,0.9205081379711634
+Combined,quarterly,GE,1,2,14,0.4959311550984023
+Combined,quarterly,GOOGL,1,2,6,0.3621835073388454
+Combined,quarterly,HON,1,1,1,0.21471543324982167
+Combined,quarterly,INTC,2,1,7,0.44651893398540343
+Combined,quarterly,JNJ,3,3,6,0.6446262112174075
+Combined,quarterly,KO,1,1,1,0.21711623649278056
+Combined,quarterly,META,1,1,9,0.288030338694399
+Combined,quarterly,MRK,2,1,5,0.35028565967645664
+Combined,quarterly,MU,2,2,11,0.6351297699535234
+Combined,quarterly,NFLX,3,3,4,0.6497219389070169
+Combined,quarterly,PFE,3,2,7,0.6657811977327635
+Combined,quarterly,PLTR,3,3,5,0.7454850958708407
+Combined,quarterly,QCOM,1,1,2,0.21080239788329466
+Combined,quarterly,RKLB,2,2,4,0.6810342576963844
+Combined,quarterly,SMCI,2,2,11,0.8113239894171592
+Combined,quarterly,STX,1,2,2,0.38787524569385784
+Combined,quarterly,TMO,1,1,3,0.2564876360472751
+Combined,quarterly,UNH,2,2,7,0.5147999637865293
+Combined,quarterly,WDC,2,3,10,0.7306596426521279
+Combined,quarterly,WMT,2,2,7,0.46338090486269284
+Combined,quarterly,XOM,3,3,15,0.8965207136369051
+Equal weight (all),monthly,AAPL,0,0,61,0.05165401698290881
+Equal weight (all),monthly,ABT,0,0,61,0.06942069011012444
+Equal weight (all),monthly,ADBE,0,0,61,0.0829893397241763
+Equal weight (all),monthly,AMD,0,0,61,0.14908556611562016
+Equal weight (all),monthly,AMZN,0,0,61,0.0679009612335537
+Equal weight (all),monthly,ASML,0,0,61,0.07738870596232164
+Equal weight (all),monthly,AVGO,0,0,61,0.07856568668393399
+Equal weight (all),monthly,BAC,0,0,61,0.06270699526258235
+Equal weight (all),monthly,CAT,0,0,61,0.07545745040512288
+Equal weight (all),monthly,COST,0,0,61,0.05789982191249225
+Equal weight (all),monthly,CRM,0,0,61,0.07663267187280152
+Equal weight (all),monthly,CRWD,0,0,61,0.12102837685841056
+Equal weight (all),monthly,CSCO,0,0,61,0.05020103102763502
+Equal weight (all),monthly,CVX,0,0,61,0.08169753702496886
+Equal weight (all),monthly,GE,0,0,61,0.07615589208483033
+Equal weight (all),monthly,GOOGL,0,0,61,0.06652372339849758
+Equal weight (all),monthly,HD,0,0,61,0.05910156937308821
+Equal weight (all),monthly,HON,0,0,61,0.05438792596941402
+Equal weight (all),monthly,INTC,0,0,61,0.11582708559582108
+Equal weight (all),monthly,JNJ,0,0,61,0.06819168133543924
+Equal weight (all),monthly,JPM,0,0,61,0.06030222442039353
+Equal weight (all),monthly,KO,0,0,61,0.06614873017476045
+Equal weight (all),monthly,MA,0,0,61,0.0565240215615438
+Equal weight (all),monthly,MCD,0,0,61,0.06184136986462189
+Equal weight (all),monthly,META,0,0,61,0.09148301402978054
+Equal weight (all),monthly,MRK,0,0,61,0.08427459623311473
+Equal weight (all),monthly,MSFT,0,0,61,0.053079756664618505
+Equal weight (all),monthly,MU,0,0,61,0.12617347011789368
+Equal weight (all),monthly,NFLX,0,0,61,0.09914913897109047
+Equal weight (all),monthly,NKE,0,0,61,0.08171292679608894
+Equal weight (all),monthly,NVDA,0,0,61,0.10745160292929243
+Equal weight (all),monthly,ORCL,0,0,61,0.08510703806954915
+Equal weight (all),monthly,PEP,0,0,61,0.06381364210359114
+Equal weight (all),monthly,PFE,0,0,61,0.07965332061451512
+Equal weight (all),monthly,PG,0,0,61,0.06398017035582607
+Equal weight (all),monthly,PLTR,1,0,59,0.1759336329958219
+Equal weight (all),monthly,QCOM,0,0,61,0.08274069285893687
+Equal weight (all),monthly,RKLB,1,0,48,0.1865241823545042
+Equal weight (all),monthly,SMCI,0,0,61,0.2246726989606066
+Equal weight (all),monthly,STX,0,0,61,0.10062634711753753
+Equal weight (all),monthly,TMO,0,0,61,0.06692370012898854
+Equal weight (all),monthly,TSLA,0,0,61,0.14544482753522778
+Equal weight (all),monthly,TSM,0,0,61,0.06638811004976153
+Equal weight (all),monthly,TXN,0,0,61,0.0697715579986434
+Equal weight (all),monthly,UNH,0,0,61,0.09347693472274896
+Equal weight (all),monthly,V,0,0,61,0.05281873503950378
+Equal weight (all),monthly,WDC,0,0,61,0.11502901523713052
+Equal weight (all),monthly,WFC,0,0,61,0.06933259722862954
+Equal weight (all),monthly,WMT,0,0,61,0.05769841427666851
+Equal weight (all),monthly,XOM,0,0,61,0.08664680590638041
+Equal weight (all),quarterly,AAPL,0,0,20,0.035227526320648614
+Equal weight (all),quarterly,ABT,0,0,20,0.04157769591245379
+Equal weight (all),quarterly,ADBE,0,0,20,0.05242288029962883
+Equal weight (all),quarterly,AMD,0,0,20,0.07841582391750895
+Equal weight (all),quarterly,AMZN,0,0,20,0.03375083574102977
+Equal weight (all),quarterly,ASML,0,0,20,0.042702578029321384
+Equal weight (all),quarterly,AVGO,0,0,20,0.046449379545557376
+Equal weight (all),quarterly,BAC,0,0,20,0.026839594842602565
+Equal weight (all),quarterly,CAT,0,0,20,0.04314462756896488
+Equal weight (all),quarterly,COST,0,0,20,0.03847042372350961
+Equal weight (all),quarterly,CRM,0,0,20,0.05195053905070082
+Equal weight (all),quarterly,CRWD,0,0,20,0.07386679393922864
+Equal weight (all),quarterly,CSCO,0,0,20,0.03302825449204058
+Equal weight (all),quarterly,CVX,0,0,20,0.05759576260515745
+Equal weight (all),quarterly,GE,0,0,20,0.04160644619149406
+Equal weight (all),quarterly,GOOGL,0,0,20,0.036258990775499225
+Equal weight (all),quarterly,HD,0,0,20,0.038846181985688524
+Equal weight (all),quarterly,HON,0,0,20,0.03877603804900421
+Equal weight (all),quarterly,INTC,0,0,20,0.07926365748951751
+Equal weight (all),quarterly,JNJ,0,0,20,0.041507683138413416
+Equal weight (all),quarterly,JPM,0,0,20,0.02439966121340541
+Equal weight (all),quarterly,KO,0,0,20,0.04207817565051897
+Equal weight (all),quarterly,MA,0,0,20,0.030280321138925453
+Equal weight (all),quarterly,MCD,0,0,20,0.04020465631555989
+Equal weight (all),quarterly,META,0,0,20,0.04993769007685417
+Equal weight (all),quarterly,MRK,0,0,20,0.048546551618251145
+Equal weight (all),quarterly,MSFT,0,0,20,0.026686946631164922
+Equal weight (all),quarterly,MU,0,0,20,0.08597166860837828
+Equal weight (all),quarterly,NFLX,0,0,20,0.06920145773174288
+Equal weight (all),quarterly,NKE,0,0,20,0.05705072527347116
+Equal weight (all),quarterly,NVDA,0,0,20,0.07501637794687985
+Equal weight (all),quarterly,ORCL,0,0,20,0.053149776787874956
+Equal weight (all),quarterly,PEP,0,0,20,0.03855080731301351
+Equal weight (all),quarterly,PFE,0,0,20,0.051949015117071465
+Equal weight (all),quarterly,PG,0,0,20,0.03486780221835211
+Equal weight (all),quarterly,PLTR,1,0,20,0.11506466620950186
+Equal weight (all),quarterly,QCOM,0,0,20,0.042973705717471
+Equal weight (all),quarterly,RKLB,1,0,16,0.13432511903226374
+Equal weight (all),quarterly,SMCI,0,0,20,0.14111183985460832
+Equal weight (all),quarterly,STX,0,0,20,0.07735791368825991
+Equal weight (all),quarterly,TMO,0,0,20,0.03839288516493759
+Equal weight (all),quarterly,TSLA,0,0,20,0.09233212826534803
+Equal weight (all),quarterly,TSM,0,0,20,0.03374009820557381
+Equal weight (all),quarterly,TXN,0,0,20,0.03451309759419776
+Equal weight (all),quarterly,UNH,0,0,20,0.056048464675384796
+Equal weight (all),quarterly,V,0,0,20,0.029463410109310202
+Equal weight (all),quarterly,WDC,0,0,20,0.08880334450480513
+Equal weight (all),quarterly,WFC,0,0,20,0.03324947969839685
+Equal weight (all),quarterly,WMT,0,0,20,0.033342302601615845
+Equal weight (all),quarterly,XOM,0,0,20,0.05931534061269469
+Momentum,monthly,AAPL,3,3,7,0.6002454287379222
+Momentum,monthly,ABT,1,1,1,0.19834599994492375
+Momentum,monthly,ADBE,1,1,6,0.2379891553707983
+Momentum,monthly,AMD,6,5,20,1.2385458526436721
+Momentum,monthly,AMZN,2,2,2,0.4075864548850492
+Momentum,monthly,ASML,4,4,15,0.8653806665820619
+Momentum,monthly,AVGO,7,7,32,1.6185569738029673
+Momentum,monthly,BAC,2,3,5,0.5128377516976916
+Momentum,monthly,CAT,5,5,18,1.069791567068237
+Momentum,monthly,COST,4,4,15,0.869281082293311
+Momentum,monthly,CRM,2,2,2,0.3871588115168704
+Momentum,monthly,CRWD,4,5,20,1.0398642424243296
+Momentum,monthly,CSCO,1,1,4,0.2108778114840013
+Momentum,monthly,CVX,1,1,13,0.2509416680144565
+Momentum,monthly,GE,4,5,35,1.0940623811305534
+Momentum,monthly,GOOGL,4,3,13,0.7740322606097852
+Momentum,monthly,HD,1,1,3,0.20048423251489966
+Momentum,monthly,HON,1,1,3,0.20278293401245345
+Momentum,monthly,INTC,2,1,11,0.43481606957923497
+Momentum,monthly,JNJ,2,2,5,0.39971821386268713
+Momentum,monthly,JPM,6,7,6,1.2995116642210882
+Momentum,monthly,KO,1,1,8,0.21889801615592852
+Momentum,monthly,MCD,2,2,5,0.4229903184883534
+Momentum,monthly,META,3,3,23,0.7144323831657712
+Momentum,monthly,MRK,2,2,14,0.4762697839316447
+Momentum,monthly,MU,3,2,17,0.6646693684729378
+Momentum,monthly,NFLX,3,3,22,0.7123454085627552
+Momentum,monthly,NVDA,5,5,32,1.201194788160306
+Momentum,monthly,ORCL,7,7,15,1.4255264513603794
+Momentum,monthly,PEP,2,2,9,0.4167573786240111
+Momentum,monthly,PFE,1,1,11,0.2539511713498941
+Momentum,monthly,PG,1,1,1,0.20583331247429548
+Momentum,monthly,PLTR,3,3,31,0.8914727067600199
+Momentum,monthly,QCOM,3,3,4,0.6038043159488461
+Momentum,monthly,RKLB,1,0,22,0.5082717500539062
+Momentum,monthly,SMCI,2,2,29,0.8904658802841301
+Momentum,monthly,STX,3,3,25,0.8013213881424218
+Momentum,monthly,TSLA,7,8,17,1.571235809045313
+Momentum,monthly,TSM,3,3,15,0.6919889939648982
+Momentum,monthly,UNH,2,2,12,0.44386015512861504
+Momentum,monthly,V,1,1,3,0.200072346442607
+Momentum,monthly,WDC,3,2,18,0.6202872842448016
+Momentum,monthly,WFC,4,5,13,0.9414362024353333
+Momentum,monthly,WMT,2,2,9,0.4318654360789067
+Momentum,monthly,XOM,2,2,19,0.5368153913636584
+Momentum,quarterly,AAPL,3,3,3,0.5458932566784567
+Momentum,quarterly,ADBE,1,1,2,0.15764474256724167
+Momentum,quarterly,AMD,4,3,8,0.7341096576999409
+Momentum,quarterly,AMZN,1,1,1,0.19951946760911582
+Momentum,quarterly,ASML,2,2,5,0.40996796367272437
+Momentum,quarterly,AVGO,4,4,10,0.8694230949833193
+Momentum,quarterly,BAC,0,1,1,0.10182433007977687
+Momentum,quarterly,CAT,3,3,5,0.6106983770104788
+Momentum,quarterly,COST,3,3,6,0.5693342448591595
+Momentum,quarterly,CRM,1,1,1,0.17840552782782992
+Momentum,quarterly,CRWD,2,3,6,0.509278730053728
+Momentum,quarterly,CSCO,1,1,1,0.1847148905482588
+Momentum,quarterly,CVX,1,1,5,0.1953847587613327
+Momentum,quarterly,GE,1,2,13,0.39113753498209336
+Momentum,quarterly,GOOGL,2,1,5,0.35771905258390296
+Momentum,quarterly,HD,1,1,1,0.18204537123863712
+Momentum,quarterly,HON,1,1,1,0.18929387149128796
+Momentum,quarterly,INTC,1,0,3,0.15150668764942618
+Momentum,quarterly,JNJ,1,1,1,0.18731246754678194
+Momentum,quarterly,JPM,2,3,3,0.5051926382838949
+Momentum,quarterly,KO,1,1,3,0.21225826112380508
+Momentum,quarterly,MCD,1,1,1,0.1890541797223902
+Momentum,quarterly,META,1,1,7,0.26778920045804633
+Momentum,quarterly,MRK,1,1,4,0.2118770352703638
+Momentum,quarterly,MU,2,1,4,0.340036270187895
+Momentum,quarterly,NFLX,3,3,8,0.6351896661383126
+Momentum,quarterly,NVDA,2,2,9,0.4204096505015318
+Momentum,quarterly,ORCL,2,2,4,0.3897449413999491
+Momentum,quarterly,PEP,1,1,4,0.19450956474734926
+Momentum,quarterly,PFE,1,1,4,0.24464276416388928
+Momentum,quarterly,PLTR,3,3,11,0.7162809772661383
+Momentum,quarterly,QCOM,2,2,3,0.38521545591620865
+Momentum,quarterly,RKLB,1,0,7,0.2714702259277523
+Momentum,quarterly,SMCI,1,1,9,0.5482118167947791
+Momentum,quarterly,STX,1,1,7,0.2852580177122842
+Momentum,quarterly,TSLA,2,3,5,0.5447816787894775
+Momentum,quarterly,TSM,2,2,4,0.4156002973286321
+Momentum,quarterly,UNH,1,1,3,0.206688658499571
+Momentum,quarterly,V,1,1,1,0.18296383160781288
+Momentum,quarterly,WDC,3,2,6,0.5854840004909999
+Momentum,quarterly,WFC,2,3,6,0.5096131036651722
+Momentum,quarterly,WMT,1,1,3,0.20572489388873014
+Momentum,quarterly,XOM,1,1,6,0.26899026612154636
+Value,monthly,ABT,1,0,2,0.12288525441662201
+Value,monthly,AMD,1,1,36,0.6402683285589581
+Value,monthly,CRM,2,1,26,0.49292358098339983
+Value,monthly,CVX,0,0,61,0.4494835038169442
+Value,monthly,GE,0,1,35,0.32936614472608455
+Value,monthly,INTC,0,0,61,0.5949008692359672
+Value,monthly,META,1,1,12,0.30135668356024764
+Value,monthly,MU,0,1,59,0.652552948660045
+Value,monthly,PFE,1,1,49,0.6737041734465001
+Value,monthly,SMCI,1,1,37,0.8292703883678506
+Value,monthly,TMO,1,0,26,0.3571455323976008
+Value,monthly,UNH,1,0,2,0.11997671101638102
+Value,monthly,WDC,0,1,59,0.6195834284237768
+Value,monthly,WMT,1,1,12,0.28833813702840394
+Value,monthly,XOM,0,0,61,0.48544656730750074
+Value,quarterly,ABT,1,0,1,0.1111111111111111
+Value,quarterly,AMD,1,1,12,0.44738755035453265
+Value,quarterly,CRM,2,1,9,0.42776884628985784
+Value,quarterly,CVX,0,0,20,0.31616775670983527
+Value,quarterly,GE,0,1,11,0.24217712879796915
+Value,quarterly,INTC,0,0,20,0.324479506491125
+Value,quarterly,META,1,1,4,0.24848349188980529
+Value,quarterly,MU,0,1,19,0.4602728873079036
+Value,quarterly,PFE,1,1,16,0.44408516181356134
+Value,quarterly,SMCI,1,1,12,0.6407137030450936
+Value,quarterly,TMO,1,0,9,0.24959819510392706
+Value,quarterly,UNH,1,0,1,0.1111111111111111
+Value,quarterly,WDC,0,1,19,0.5050981760885738
+Value,quarterly,WMT,1,1,4,0.24051727729604658
+Value,quarterly,XOM,0,0,20,0.31927602279382694
