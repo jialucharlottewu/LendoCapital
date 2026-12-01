@@ -5,4 +5,4 @@ statsmodels
 matplotlib
 seaborn
 jupyter
-yfinance
+yfinancerequests
